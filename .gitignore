@@ -1,0 +1,8 @@
+node_modules
+dist
+dist-single
+
+# local secrets (RAWG API key) — never commit
+.env
+.env.*
+!.env.example

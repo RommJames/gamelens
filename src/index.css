@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-bg: #08090c;
+  --color-surface: #0f1217;
+  --color-surface-2: #151a21;
+  --color-surface-3: #1c222b;
+  --color-line: rgb(255 255 255 / 0.07);
+  --color-line-strong: rgb(255 255 255 / 0.13);
+
+  --color-ink: #eef1f5;
+  --color-ink-2: #a9b1bd;
+  --color-ink-3: #8a93a1;
+
+  --color-accent: #22d3ee;
+  --color-accent-strong: #06b6d4;
+  --color-violet: #a78bfa;
+  --color-good: #34d399;
+  --color-warn: #fbbf24;
+  --color-bad: #f87171;
+
+  --color-tier-1: #2b7a99;
+  --color-tier-2: #22b8d9;
+  --color-tier-3: #8be9fd;
+}
+
+@layer base {
+  html { color-scheme: dark; }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  ::selection { background: rgb(34 211 238 / 0.3); }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 6px; }
+  input, select, textarea, button { font: inherit; }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-surface/80;
+    box-shadow: 0 1px 0 0 rgb(255 255 255 / 0.03) inset, 0 12px 32px -16px rgb(0 0 0 / 0.6);
+  }
+  .glass {
+    @apply border border-line backdrop-blur-xl;
+    background: linear-gradient(180deg, rgb(21 26 33 / 0.85), rgb(15 18 23 / 0.85));
+  }
+  .field {
+    @apply w-full rounded-xl border border-line-strong bg-surface-2 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-ink-3
+      transition-colors hover:border-white/20 focus:border-accent/70 focus:outline-none focus:ring-2 focus:ring-accent/20
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  select.field {
+    @apply appearance-none pr-9;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238a93a1' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+  }
+  .field-error { @apply border-bad/70 focus:border-bad focus:ring-bad/20; }
+  .label { @apply mb-1.5 block text-[13px] font-medium text-ink-2; }
+  .eyebrow { @apply text-[12px] font-semibold uppercase tracking-[0.14em] text-accent; }
+  .num { font-variant-numeric: tabular-nums; }
+}
+
+.hero-glow {
+  background:
+    radial-gradient(60% 120% at 0% 0%, rgb(34 211 238 / 0.14), transparent 60%),
+    radial-gradient(50% 120% at 100% 100%, rgb(167 139 250 / 0.12), transparent 60%);
+}
+
+.grid-bg {
+  background-image: linear-gradient(rgb(255 255 255 / 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@keyframes scan { 0% { transform: translateY(-100%); } 100% { transform: translateY(400%); } }
+.animate-scan { animation: scan 1.6s cubic-bezier(.4,0,.2,1) infinite; }
+@keyframes fade-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.animate-in { animation: fade-up .35s ease-out backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Recharts tidy-up */
+.recharts-cartesian-grid line { stroke: rgb(255 255 255 / 0.06); }
+.recharts-text { fill: var(--color-ink-3); font-size: 12px; }
+.recharts-surface:focus, .recharts-wrapper:focus, .recharts-sector:focus { outline: none; }
+
+/* Print: only the report sheet */
+@media print {
+  body * { visibility: hidden !important; }
+  #print-sheet, #print-sheet * { visibility: visible !important; }
+  #print-sheet { position: absolute; inset: 0; background: white; color: #111; padding: 24px; }
+}
